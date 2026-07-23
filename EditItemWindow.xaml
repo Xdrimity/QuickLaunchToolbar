@@ -1,0 +1,106 @@
+<Window x:Class="QuickLaunchToolbar.EditItemWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Schaltfläche einrichten"
+        Width="520"
+        Height="330"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        Background="#FFF2F5F8"
+        ShowInTaskbar="False">
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0"
+                   Text="Schaltfläche einrichten"
+                   Foreground="#FF17202A"
+                   FontSize="22"
+                   FontWeight="SemiBold" />
+
+        <TextBlock Grid.Row="1"
+                   Margin="0,7,0,18"
+                   Text="Name, Aktionstyp und Ziel für diese Taste festlegen."
+                   Foreground="#FF627181"
+                   FontSize="13" />
+
+        <Grid Grid.Row="2" Margin="0,0,0,13">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="105" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <TextBlock Grid.Column="0"
+                       Text="Beschriftung"
+                       VerticalAlignment="Center"
+                       Foreground="#FF33404D" />
+            <TextBox x:Name="NameTextBox"
+                     Grid.Column="1"
+                     MaxLength="24" />
+        </Grid>
+
+        <Grid Grid.Row="3" Margin="0,0,0,13">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="105" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <TextBlock Grid.Column="0"
+                       Text="Aktion"
+                       VerticalAlignment="Center"
+                       Foreground="#FF33404D" />
+            <ComboBox x:Name="TypeComboBox"
+                      Grid.Column="1"
+                      SelectionChanged="TypeComboBox_SelectionChanged">
+                <ComboBoxItem Content="Datei oder Programm öffnen" Tag="File" />
+                <ComboBoxItem Content="Ordner öffnen" Tag="Folder" />
+                <ComboBoxItem Content="Webseite / URL öffnen" Tag="Url" />
+                <ComboBoxItem Content="Skript ausführen" Tag="Script" />
+            </ComboBox>
+        </Grid>
+
+        <Grid Grid.Row="4" VerticalAlignment="Top">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="105" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBlock Grid.Column="0"
+                       Text="Ziel"
+                       Margin="0,9,0,0"
+                       Foreground="#FF33404D" />
+            <TextBox x:Name="TargetTextBox"
+                     Grid.Column="1"
+                     VerticalAlignment="Top" />
+            <Button x:Name="BrowseButton"
+                    Grid.Column="2"
+                    Content="Durchsuchen …"
+                    Margin="8,0,0,0"
+                    Padding="13,7"
+                    MinWidth="105"
+                    Click="BrowseButton_Click" />
+        </Grid>
+
+        <StackPanel Grid.Row="5"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Right">
+            <Button Content="Abbrechen"
+                    MinWidth="95"
+                    Margin="0,0,8,0"
+                    Padding="14,7"
+                    IsCancel="True" />
+            <Button Content="Speichern"
+                    MinWidth="95"
+                    Padding="14,7"
+                    Background="#FF258BD2"
+                    Foreground="White"
+                    FontWeight="SemiBold"
+                    IsDefault="True"
+                    Click="SaveButton_Click" />
+        </StackPanel>
+    </Grid>
+</Window>
